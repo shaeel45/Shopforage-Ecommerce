@@ -1,6 +1,7 @@
 import { products as mockProducts } from "./data/products";
 
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/, "");
+const defaultApiUrl = import.meta.env.DEV ? "http://localhost:3000" : "/api";
+const API_URL = (import.meta.env.VITE_API_URL || defaultApiUrl).replace(/\/+$/, "");
 
 export function resolveProductImage(imageURL) {
   if (!imageURL) return "";

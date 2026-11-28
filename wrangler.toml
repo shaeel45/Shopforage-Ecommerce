@@ -1,4 +1,4 @@
-# Cloudflare Worker with static assets for the ShopForge admin portal.
+# Cloudflare Worker with static assets for the ShopForge storefront.
 #
 # The deploy command `npx wrangler deploy` builds this into a Worker that:
 #   1. serves the Vite build from ./dist as static assets
@@ -9,6 +9,9 @@
 name = "shopforage-ecommerce"
 main = "worker/index.js"
 compatibility_date = "2026-11-01"
+
+[vars]
+API_ORIGIN = "https://nestjs-microservices-i780.onrender.com"
 
 [assets]
 directory = "./dist"
